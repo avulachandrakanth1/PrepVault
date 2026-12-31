@@ -1,0 +1,11 @@
+{
+  "/api": {
+    "target": "http://localhost:8788"
+  },
+  "/mfe/notes": {
+    "target": "http://localhost:4201",
+    "pathRewrite": {
+      "^/mfe/notes": ""
+    }
+  }
+}

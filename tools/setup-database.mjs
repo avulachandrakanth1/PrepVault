@@ -2,7 +2,7 @@
  * Creates one PostgreSQL schema and one restricted login per service. Safe to run again.
  * Used for Docker, for CI and once for Neon.
  *
- * Needs: ADMIN_DATABASE_URL, AUTH_DB_PASSWORD, NOTES_DB_PASSWORD, PRACTICE_DB_PASSWORD
+ * Needs: ADMIN_DATABASE_URL, AUTH_DB_PASSWORD
  */
 import pg from 'pg';
 
@@ -12,7 +12,7 @@ const required = (name) => {
   return value;
 };
 
-const schemas = ['auth', 'notes', 'practice'].map((schema) => ({
+const schemas = ['auth'].map((schema) => ({
   schema,
   role: `${schema}_app`,
   password: required(`${schema.toUpperCase()}_DB_PASSWORD`),

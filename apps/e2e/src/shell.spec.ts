@@ -1,25 +1,17 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const sections = [
-  { link: 'Notes', message: 'No notes yet' },
-  { link: 'Practice', message: 'No questions yet' },
-  { link: 'Tracker', message: 'Nothing to track yet' },
-];
-
-test('opens every section from the navigation', async ({ page }) => {
+test('opens notes from the home page', async ({ page }) => {
   await page.goto('/');
-  for (const { link, message } of sections) {
-    await page.getByRole('navigation').getByRole('link', { name: link }).click();
-    await expect(page.getByRole('heading', { level: 1, name: link })).toBeVisible();
-    await expect(page.getByRole('heading', { name: message })).toBeVisible();
-    await expect(page).toHaveTitle(`${link} | PrepVault`);
-  }
+  await expect(page.getByRole('heading', { level: 1, name: 'Notes' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'No notes yet' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Notes' })).toHaveAttribute('aria-current', 'page');
+  await expect(page).toHaveTitle('Notes | PrepVault');
 });
 
 test('opens a section directly by its address', async ({ page }) => {
-  await page.goto('/practice');
-  await expect(page.getByRole('heading', { level: 1, name: 'Practice' })).toBeVisible();
+  await page.goto('/notes');
+  await expect(page.getByRole('heading', { level: 1, name: 'Notes' })).toBeVisible();
 });
 
 test('fits the screen, with navigation at the bottom on mobile and at the side otherwise', async ({
@@ -56,33 +48,25 @@ test('loads one shared copy of Angular and obeys the security policy', async ({ 
 
   await page.goto('/notes');
   await expect(page.getByRole('heading', { level: 1, name: 'Notes' })).toBeVisible();
-  await page.getByRole('link', { name: 'Tracker' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Tracker' })).toBeVisible();
 
   expect(angularCopies.size).toBe(1);
   expect(problems).toEqual([]);
 });
 
 test('shows an error with a working retry when a section cannot load', async ({ page }) => {
-  await page.route('**/mfe/practice/**', (route) => route.abort());
+  await page.route('**/mfe/notes/**', (route) => route.abort());
   await page.goto('/notes');
-  await expect(page.getByRole('heading', { level: 1, name: 'Notes' })).toBeVisible();
-
-  await page.getByRole('link', { name: 'Practice' }).click();
   await expect(page.getByRole('heading', { name: 'This section could not load' })).toBeVisible();
 
-  await page.unroute('**/mfe/practice/**');
+  await page.unroute('**/mfe/notes/**');
   await page.getByRole('button', { name: 'Try again' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Practice' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Notes' })).toBeVisible();
 });
 
-test('reaches all three real services through the proxy', async ({ page }) => {
+test('reaches the real gateway and database through the proxy', async ({ page }) => {
   const wake = page.waitForResponse('**/api/system/wake');
   await page.goto('/');
-  expect(await (await wake).json()).toEqual({
-    status: 'ready',
-    services: { gateway: 'up', notes: 'up', practice: 'up' },
-  });
+  expect(await (await wake).json()).toEqual({ status: 'ready' });
 });
 
 test('says the server is starting, then removes the message', async ({ page }) => {

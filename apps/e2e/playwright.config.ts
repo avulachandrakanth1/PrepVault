@@ -2,13 +2,13 @@ import { defineConfig, devices } from '@playwright/test';
 
 /**
  * Tests run against the production build, served by Cloudflare's own local server together with
- * the real proxy function and the three real services.
+ * the real proxy function and the real gateway.
  */
 const SITE_URL = 'http://localhost:8788';
 const isCI = !!process.env['CI'];
 
 const service = (name: string, port: number) => ({
-  command: `node --env-file=apps/${name}/.env dist/apps/${name}/main.mjs`,
+  command: `node --env-file=apps/backend/${name}/.env dist/apps/backend/${name}/main.mjs`,
   cwd: '../..',
   url: `http://localhost:${port}/health`,
   reuseExistingServer: !isCI,
@@ -37,8 +37,6 @@ export default defineConfig({
   ],
   webServer: [
     service('gateway', 3000),
-    service('notes-service', 3001),
-    service('practice-service', 3002),
     {
       command: 'wrangler pages dev dist/site --port 8788 --compatibility-date 2026-12-01',
       cwd: '../..',

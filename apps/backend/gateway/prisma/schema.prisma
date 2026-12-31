@@ -1,0 +1,9 @@
+// Tables are added step by step. They all live in the "auth" PostgreSQL schema.
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}

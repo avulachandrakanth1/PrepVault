@@ -6,31 +6,32 @@ Interview preparation in one place: notes, practice and progress.
 
 <img src=".github/screenshots/mobile.png" alt="Notes on a phone, while the server starts" width="260" />
 
-**Status:** the foundation is in place (micro frontends, services, tests and CI/CD). Features are being added one at a time.
+**Status:** the foundation is in place. Login is next.
 
 ## Architecture
 
 ```
-Browser ── shell (host) ── loads at runtime ── notes | practice | tracker (remotes)
+Browser ── shell ── loads at runtime ── notes
    │
-Cloudflare Pages ── static files, and a proxy for /api
+Cloudflare Pages ── website files, and a proxy for /api
    │
-gateway (Render) ── signed 60-second token ── notes-service | practice-service (Render)
-   │                                                     │
-   └────────── Neon PostgreSQL: one schema and one login per service ──────────┘
+gateway (Render) ── Neon PostgreSQL
 ```
+
+The practice and tracker apps, and more services, will be added later.
 
 - **Frontend:** Angular, Angular Material, Native Federation
 - **Backend:** Node.js, Express, Zod, Prisma
 - **Tooling:** Nx, Vitest, Supertest, Playwright, GitHub Actions
 
-| Folder                                              | Contents         |
-| --------------------------------------------------- | ---------------- |
-| `apps/shell`, `notes`, `practice`, `tracker`        | Micro frontends  |
-| `apps/gateway`, `notes-service`, `practice-service` | Services         |
-| `apps/e2e`                                          | Browser tests    |
-| `libs/web`, `libs/server`, `libs/shared`            | Shared code      |
-| `functions/api`                                     | Cloudflare proxy |
+| Folder                                         | Contents                                        |
+| ---------------------------------------------- | ----------------------------------------------- |
+| `apps/frontend/shell`                          | Host app: menu and layout, loads the other apps |
+| `apps/frontend/notes`                          | Notes micro frontend                            |
+| `apps/backend/gateway`                         | The API                                         |
+| `apps/e2e`                                     | Browser tests for both sides                    |
+| `libs/frontend`, `libs/backend`, `libs/shared` | Shared code                                     |
+| `functions/api`                                | Cloudflare proxy                                |
 
 ## Run it locally
 

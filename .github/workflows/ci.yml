@@ -93,20 +93,14 @@ jobs:
         run: node tools/deploy/migrate.mjs
         env:
           AUTH_DIRECT_URL: ${{ secrets.AUTH_DIRECT_URL }}
-          NOTES_DIRECT_URL: ${{ secrets.NOTES_DIRECT_URL }}
-          PRACTICE_DIRECT_URL: ${{ secrets.PRACTICE_DIRECT_URL }}
 
       - name: Deploy changed services to Render
         run: node tools/deploy/render.mjs
         env:
           GATEWAY_URL: ${{ vars.GATEWAY_URL }}
-          NOTES_SERVICE_URL: ${{ vars.NOTES_SERVICE_URL }}
-          PRACTICE_SERVICE_URL: ${{ vars.PRACTICE_SERVICE_URL }}
           GATEWAY_DEPLOY_HOOK: ${{ secrets.GATEWAY_DEPLOY_HOOK }}
-          NOTES_SERVICE_DEPLOY_HOOK: ${{ secrets.NOTES_SERVICE_DEPLOY_HOOK }}
-          PRACTICE_SERVICE_DEPLOY_HOOK: ${{ secrets.PRACTICE_SERVICE_DEPLOY_HOOK }}
 
-      # Cloudflare replaces the whole site at once, so all four frontends are assembled together.
+      # Cloudflare replaces the whole site at once, so all frontends are assembled together.
       - run: npm run build:site
       - name: Deploy the site to Cloudflare Pages
         run: npx wrangler pages deploy dist/site --project-name "$PROJECT" --branch main

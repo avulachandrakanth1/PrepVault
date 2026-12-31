@@ -2,7 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import { required, waitUntil } from './wait-until.mjs';
 
-const SERVICES = ['gateway', 'notes-service', 'practice-service'];
+const SERVICES = ['gateway'];
 const commit = required('GITHUB_SHA');
 
 const affected = JSON.parse(

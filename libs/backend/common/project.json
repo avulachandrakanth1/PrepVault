@@ -1,0 +1,12 @@
+{
+  "name": "backend-common",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/backend/common/src",
+  "tags": ["scope:backend"],
+  "targets": {
+    "lint": {},
+    "typecheck": {},
+    "test": { "options": { "command": "vitest run --root libs/backend/common" } }
+  }
+}

@@ -1,9 +1,0 @@
-import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from './generated/prisma/client';
-
-export type Database = PrismaClient;
-
-export function createDatabase(connectionString: string): Database {
-  const adapter = new PrismaPg({ connectionString, max: 5 }, { schema: 'notes' });
-  return new PrismaClient({ adapter });
-}

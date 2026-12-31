@@ -3,9 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { generateSecrets } from './generate-secrets.mjs';
 
 const targets = {
-  'apps/gateway/.env': 'apps/gateway/.env.example',
-  'apps/notes-service/.env': 'apps/notes-service/.env.example',
-  'apps/practice-service/.env': 'apps/practice-service/.env.example',
+  'apps/backend/gateway/.env': 'apps/backend/gateway/.env.example',
   '.dev.vars': '.dev.vars.example',
 };
 
