@@ -1,0 +1,46 @@
+@use '@angular/material' as mat;
+
+// Every colour in the app comes from the --mat-sys-* variables created here.
+// Dark mode (step 15) only has to change color-scheme; no component needs editing.
+@mixin theme {
+  html {
+    color-scheme: light;
+    @include mat.theme(
+      (
+        color: (
+          primary: mat.$spring-green-palette,
+          tertiary: mat.$orange-palette,
+        ),
+        typography: (
+          plain-family: 'system-ui, sans-serif',
+          brand-family: 'system-ui, sans-serif',
+        ),
+        density: 0,
+      )
+    );
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--mat-sys-surface);
+    color: var(--mat-sys-on-surface);
+    font: var(--mat-sys-body-large);
+  }
+
+  h1 {
+    margin: 0 0 1.25rem;
+    font: var(--mat-sys-headline-medium);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--mat-sys-primary);
+    outline-offset: 2px;
+  }
+}

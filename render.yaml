@@ -1,0 +1,53 @@
+# Render reads this file to create the three free services.
+# autoDeployTrigger is off because GitHub Actions deploys them, after tests and migrations.
+services:
+  - type: web
+    name: prepvault-gateway
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: 'off'
+    buildCommand: npm ci --include=dev && npx nx build gateway
+    startCommand: node dist/apps/gateway/main.mjs
+    healthCheckPath: /health
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: NX_DAEMON, value: 'false' }
+      - { key: DATABASE_URL, sync: false }
+      - { key: PROXY_SECRET, sync: false }
+      - { key: INTERNAL_TOKEN_PRIVATE_KEY, sync: false }
+      - { key: NOTES_SERVICE_URL, sync: false }
+      - { key: PRACTICE_SERVICE_URL, sync: false }
+
+  - type: web
+    name: prepvault-notes
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: 'off'
+    buildCommand: npm ci --include=dev && npx nx build notes-service
+    startCommand: node dist/apps/notes-service/main.mjs
+    healthCheckPath: /health
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: NX_DAEMON, value: 'false' }
+      - { key: DATABASE_URL, sync: false }
+      - { key: INTERNAL_TOKEN_PUBLIC_KEY, sync: false }
+
+  - type: web
+    name: prepvault-practice
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: 'off'
+    buildCommand: npm ci --include=dev && npx nx build practice-service
+    startCommand: node dist/apps/practice-service/main.mjs
+    healthCheckPath: /health
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: NX_DAEMON, value: 'false' }
+      - { key: DATABASE_URL, sync: false }
+      - { key: INTERNAL_TOKEN_PUBLIC_KEY, sync: false }

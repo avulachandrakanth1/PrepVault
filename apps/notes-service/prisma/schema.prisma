@@ -1,0 +1,9 @@
+// Models are added feature by feature. All tables live in the "notes" PostgreSQL schema.
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}

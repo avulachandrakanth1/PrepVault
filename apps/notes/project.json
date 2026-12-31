@@ -1,0 +1,94 @@
+{
+  "name": "notes",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/notes/src",
+  "prefix": "pv",
+  "tags": ["type:app", "scope:web"],
+  "targets": {
+    "build": {
+      "executor": "@angular-architects/native-federation:build",
+      "cache": true,
+      "inputs": ["production", "^production", "{workspaceRoot}/tools/federation/**/*"],
+      "outputs": ["{workspaceRoot}/dist/apps/notes"],
+      "options": {
+        "target": "notes:esbuild:production",
+        "tsConfig": "apps/notes/tsconfig.federation.json"
+      }
+    },
+    "serve": {
+      "executor": "@angular-architects/native-federation:build",
+      "continuous": true,
+      "options": {
+        "target": "notes:serve-original:development",
+        "tsConfig": "apps/notes/tsconfig.federation.json",
+        "rebuildDelay": 500,
+        "dev": true,
+        "devServer": true,
+        "port": 0
+      }
+    },
+    "esbuild": {
+      "executor": "@angular/build:application",
+      "options": {
+        "browser": "apps/notes/src/main.ts",
+        "index": "apps/notes/src/index.html",
+        "tsConfig": "apps/notes/tsconfig.app.json",
+        "outputPath": "dist/apps/notes",
+        "polyfills": ["es-module-shims"],
+        "inlineStyleLanguage": "scss",
+        "styles": ["apps/notes/src/styles.scss"]
+      },
+      "configurations": {
+        "production": {
+          "outputHashing": "all",
+          "budgets": [
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "6kB",
+              "maximumError": "10kB"
+            }
+          ],
+          "optimization": {
+            "scripts": true,
+            "styles": {
+              "minify": true,
+              "inlineCritical": false
+            },
+            "fonts": false
+          }
+        },
+        "development": {
+          "optimization": false,
+          "sourceMap": true,
+          "extractLicenses": false
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve-original": {
+      "executor": "@angular/build:dev-server",
+      "continuous": true,
+      "options": {
+        "port": 4201
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "notes:esbuild:development"
+        }
+      },
+      "defaultConfiguration": "development"
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "cache": true,
+      "inputs": ["default", "^default"],
+      "options": {
+        "buildTarget": "notes:esbuild:development",
+        "tsConfig": "apps/notes/tsconfig.spec.json",
+        "watch": false
+      }
+    },
+    "lint": {}
+  }
+}

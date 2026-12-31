@@ -1,0 +1,11 @@
+dist
+node_modules
+.nx
+.angular
+.wrangler
+**/generated
+package-lock.json
+private-docs
+tmp
+test-results
+playwright-report
