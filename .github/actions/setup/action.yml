@@ -1,0 +1,13 @@
+name: Set up the workspace
+description: Installs Node and packages, and finds out which projects changed
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+    - run: npm ci
+      shell: bash
+    # Sets NX_BASE and NX_HEAD: the target branch on a pull request, the last green commit on main.
+    - uses: nrwl/nx-set-shas@v5

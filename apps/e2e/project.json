@@ -1,0 +1,35 @@
+{
+  "name": "e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/e2e/src",
+  "tags": ["type:app", "scope:web"],
+  "implicitDependencies": [
+    "shell",
+    "notes",
+    "practice",
+    "tracker",
+    "gateway",
+    "notes-service",
+    "practice-service"
+  ],
+  "targets": {
+    "e2e": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["^build"],
+      "inputs": [
+        "default",
+        "^production",
+        "{workspaceRoot}/functions/**/*",
+        "{workspaceRoot}/tools/**/*",
+        "{workspaceRoot}/.github/**/*"
+      ],
+      "options": {
+        "commands": ["node tools/assemble-site.mjs", "playwright test -c apps/e2e"],
+        "parallel": false
+      }
+    },
+    "typecheck": {},
+    "lint": {}
+  }
+}

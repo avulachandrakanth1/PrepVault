@@ -1,0 +1,15 @@
+<a class="skip-link" href="#main" (click)="skipToContent($event, main)">Skip to content</a>
+
+<header>
+  <a class="brand" routerLink="/">
+    <img src="/favicon.svg" alt="" width="32" height="32" />
+    <span>PrepVault</span>
+  </a>
+</header>
+
+<pv-navigation />
+
+<main #main id="main" tabindex="-1">
+  <pv-backend-banner />
+  <router-outlet />
+</main>
