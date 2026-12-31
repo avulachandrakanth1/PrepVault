@@ -1,0 +1,32 @@
+# Personal study documents: never commit
+private-docs/
+
+# Dependencies and build output
+node_modules/
+dist/
+tmp/
+coverage/
+.angular/
+.nx/
+.wrangler/
+
+# Generated Prisma clients
+**/src/generated/
+
+# Secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Tests
+test-results/
+playwright-report/
+
+# Editors and OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.log
