@@ -21,7 +21,7 @@ const BROWSER_PACKAGES = [
 ];
 
 /**
- * All four apps use this same sharing setup. If they shared different packages, the page could
+ * Every frontend app uses this same sharing setup. If they shared different packages, the page could
  * end up with two copies of Angular, and then services would no longer be real singletons.
  */
 export function createFederationConfig({ name, exposes }) {
@@ -32,7 +32,7 @@ export function createFederationConfig({ name, exposes }) {
       .only(BROWSER_PACKAGES)
       // Publish every entry point, so all apps agree on one complete copy of the framework.
       .patch(FRAMEWORK_PACKAGES, { includeSecondaries: { keepAll: true } }),
-    sharedMappings: mappingsFromWorkspace({ singleton: true }).only(['@prepvault/web-ui']),
+    sharedMappings: mappingsFromWorkspace({ singleton: true }).only(['@prepvault/frontend-ui']),
     skip: ['rxjs/ajax', 'rxjs/fetch', 'rxjs/testing', 'rxjs/webSocket'],
     features: { denseChunking: true, denseExternals: true },
   });

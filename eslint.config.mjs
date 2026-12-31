@@ -15,10 +15,13 @@ export default [
         {
           allow: ['^.*/tools/federation/base-config\\.mjs$'],
           depConstraints: [
-            { sourceTag: 'scope:web', onlyDependOnLibsWithTags: ['scope:web', 'scope:shared'] },
             {
-              sourceTag: 'scope:server',
-              onlyDependOnLibsWithTags: ['scope:server', 'scope:shared'],
+              sourceTag: 'scope:frontend',
+              onlyDependOnLibsWithTags: ['scope:frontend', 'scope:shared'],
+            },
+            {
+              sourceTag: 'scope:backend',
+              onlyDependOnLibsWithTags: ['scope:backend', 'scope:shared'],
             },
             { sourceTag: 'scope:shared', onlyDependOnLibsWithTags: ['scope:shared'] },
           ],
@@ -35,10 +38,10 @@ export default [
   },
   ...angular.configs.tsRecommended.map((config) => ({
     ...config,
-    files: ['apps/{shell,notes,practice,tracker}/**/*.ts', 'libs/web/**/*.ts'],
+    files: ['apps/frontend/**/*.ts', 'libs/frontend/**/*.ts'],
   })),
   {
-    files: ['apps/{shell,notes,practice,tracker}/**/*.ts', 'libs/web/**/*.ts'],
+    files: ['apps/frontend/**/*.ts', 'libs/frontend/**/*.ts'],
     processor: angular.processInlineTemplates,
     rules: {
       '@angular-eslint/component-class-suffix': 'off',

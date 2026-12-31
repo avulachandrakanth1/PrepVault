@@ -4,8 +4,6 @@ import { required } from './wait-until.mjs';
 
 const services = {
   gateway: 'AUTH_DIRECT_URL',
-  'notes-service': 'NOTES_DIRECT_URL',
-  'practice-service': 'PRACTICE_DIRECT_URL',
 };
 
 for (const [service, variable] of Object.entries(services)) {

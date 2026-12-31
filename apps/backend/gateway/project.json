@@ -1,0 +1,34 @@
+{
+  "name": "gateway",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/backend/gateway/src",
+  "tags": ["type:app", "scope:backend"],
+  "targets": {
+    "prisma-generate": {},
+    "migrate": {},
+    "build": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "dependsOn": ["prisma-generate"],
+      "inputs": ["production", "^production"],
+      "outputs": ["{workspaceRoot}/dist/apps/backend/gateway"],
+      "options": {
+        "command": "esbuild src/main.ts --bundle --platform=node --target=node22 --format=esm --packages=external --sourcemap --outfile=../../../dist/apps/backend/gateway/main.mjs",
+        "cwd": "apps/backend/gateway"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "dependsOn": ["prisma-generate"],
+      "options": {
+        "command": "tsx watch --env-file=.env src/main.ts",
+        "cwd": "apps/backend/gateway"
+      }
+    },
+    "typecheck": {},
+    "lint": {},
+    "test-api": {}
+  }
+}

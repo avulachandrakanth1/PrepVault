@@ -20,7 +20,7 @@
       "executor": "nx:run-commands",
       "cache": true,
       "dependsOn": ["prisma-generate"],
-      "inputs": ["default", "^default", "{workspaceRoot}/tsconfig.server.json"],
+      "inputs": ["default", "^default", "{workspaceRoot}/tsconfig.backend.json"],
       "options": {
         "command": "tsc -p {projectRoot}/tsconfig.json"
       }

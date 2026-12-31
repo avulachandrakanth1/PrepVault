@@ -17,8 +17,8 @@
     "noUnusedLocals": true,
     "paths": {
       "@prepvault/contracts": ["./libs/shared/contracts/src/index.ts"],
-      "@prepvault/server-common": ["./libs/server/common/src/index.ts"],
-      "@prepvault/web-ui": ["./libs/web/ui/src/index.ts"]
+      "@prepvault/backend-common": ["./libs/backend/common/src/index.ts"],
+      "@prepvault/frontend-ui": ["./libs/frontend/ui/src/index.ts"]
     }
   }
 }

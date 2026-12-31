@@ -1,4 +1,4 @@
-/** Checks the public site as a visitor sees it: pages, all remotes, and all services. */
+/** Checks the public site as a visitor sees it: pages, remotes, and the gateway. */
 import { required, waitUntil } from './wait-until.mjs';
 
 const site = required('SITE_URL');
@@ -15,8 +15,6 @@ for (const path of [
   '/federation.manifest.json',
   '/remoteEntry.json',
   '/mfe/notes/remoteEntry.json',
-  '/mfe/practice/remoteEntry.json',
-  '/mfe/tracker/remoteEntry.json',
 ]) {
   await waitUntil(`${path} is served and never cached`, () => servesJson(path), {
     timeoutMs: 60_000,
@@ -26,7 +24,7 @@ for (const path of [
 
 await waitUntil('the home page opens', async () => (await get('/')).ok, { timeoutMs: 60_000 });
 await waitUntil(
-  'every service and its database are ready',
+  'the gateway and its database are ready',
   async () => {
     const response = await get('/api/system/wake', { method: 'POST' });
     return (await response.json()).status === 'ready';

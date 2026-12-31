@@ -1,6 +1,0 @@
-{
-  "/api": { "target": "http://localhost:8788" },
-  "/mfe/notes": { "target": "http://localhost:4201", "pathRewrite": { "^/mfe/notes": "" } },
-  "/mfe/practice": { "target": "http://localhost:4202", "pathRewrite": { "^/mfe/practice": "" } },
-  "/mfe/tracker": { "target": "http://localhost:4203", "pathRewrite": { "^/mfe/tracker": "" } }
-}
